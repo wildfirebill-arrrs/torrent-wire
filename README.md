@@ -70,6 +70,23 @@ docker build -t torrent-wire .
 docker run -d --name torrent-wire -p 8787:8787 -v torrent-wire-data:/app/data torrent-wire
 ```
 
+Prebuilt multi-arch images (`linux/amd64`, `linux/arm64`) are published to GitHub Container Registry on every push to `main`:
+
+```bash
+docker run -d --name torrent-wire -p 8787:8787 -v torrent-wire-data:/app/data ghcr.io/wildfirebill-arrrs/torrent-wire:latest
+```
+
+### Unraid
+
+A Community Applications template is published in [`wildfirebill-unraid/unraid-configs`](https://github.com/wildfirebill-unraid/unraid-configs):
+
+- Template URL: `https://raw.githubusercontent.com/wildfirebill-unraid/unraid-configs/main/templates/torrent-wire/torrent-wire.xml`
+- Image: `ghcr.io/wildfirebill-arrrs/torrent-wire:latest`
+- Web UI: port `8787`
+- Appdata: `/mnt/user/appdata/torrent-wire` mapped to `/app/data` (must be writable by uid 1000)
+
+In Unraid, open **Docker → Add Container**, paste the template URL, adjust the port or appdata path if needed, and apply. The GHCR package must be public, or Unraid needs registry credentials configured, before it can pull the image.
+
 ## What it connects to
 
 | Service | Role | Credentials |
