@@ -1,0 +1,59 @@
+name: Bug report
+description: Something is broken or behaves unexpectedly.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please redact API keys, passwords, and torrent links
+        or magnet links before posting logs or screenshots. For security issues,
+        use the Security tab instead of a public issue.
+  - type: checkboxes
+    id: searched
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched the existing issues and did not find this one.
+          required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the problem, and what you expected instead.
+      placeholder: After I click Send, the release stays in the tray and ...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Connections and add an indexer ...
+        2. Go to The Wire ...
+        3. Click Send ...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: The commit hash, tag, or "latest main" you are running.
+      placeholder: latest main
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      value: |
+        - OS:
+        - Node.js version (node --version):
+        - Browser:
+        - Indexer type (Torznab / Jackett / Prowlarr):
+        - Download client (qBittorrent / Transmission):
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Server output, the Activity page, or a screenshot. Redact secrets.
+      render: shell

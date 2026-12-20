@@ -1,0 +1,19 @@
+# Torrent Wire has no authentication of its own (it is designed for
+# 127.0.0.1), so the published port below exposes it to anything that can
+# reach this machine. Bind it to localhost ("127.0.0.1:8787:8787") unless you
+# put an authenticating reverse proxy in front of it.
+services:
+  torrent-wire:
+    build: .
+    image: torrent-wire:latest
+    container_name: torrent-wire
+    ports:
+      - "8787:8787"
+    environment:
+      PORT: "8787"
+    volumes:
+      - torrent-wire-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  torrent-wire-data:

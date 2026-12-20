@@ -1,0 +1,15 @@
+node_modules
+dist
+data
+coverage
+*.log
+.env
+.env.*
+.vite
+.freebuff
+.github
+screenshots
+tests
+.DS_Store
+Dockerfile
+docker-compose.yml
