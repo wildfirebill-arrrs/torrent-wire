@@ -7,6 +7,15 @@ A local release desk for torrents. Connect Torznab-compatible indexers, Jackett,
 
 ![Torrent Wire: The Wire page with the latest edition](<screenshots/frontpage.JPG>)
 
+## Features
+
+- Multi-indexer search across Torznab indexers, Jackett and Prowlarr
+- Scheduled feed refresh (every 5 minutes by default) with a per-indexer refresh log
+- One-click sends to qBittorrent, Transmission and qui, with category defaults per indexer and media type
+- Duplicate-send guard and full send history
+- Secrets encrypted at rest (AES-256-GCM) on your own machine
+- One process serves the API and the web UI on port 8787
+
 ## Requirements
 
 - Node.js 22.12 or newer (tested on Node 24)

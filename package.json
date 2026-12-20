@@ -13,7 +13,10 @@
     "indexer",
     "qbittorrent",
     "transmission",
-    "magnet"
+    "magnet",
+    "self-hosted",
+    "docker",
+    "unraid"
   ],
   "scripts": {
     "dev": "concurrently -k -n server,web -c yellow,cyan \"tsx watch server/index.ts\" \"vite\"",
