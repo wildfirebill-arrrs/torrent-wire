@@ -14,11 +14,12 @@ import {
   Trash2,
   Waypoints,
 } from 'lucide-react';
-import type { DownloaderDto, DownloaderType, IndexerDto, IndexerKind, ProwlarrConfigDto, StatusResponse } from '../../../shared/types';
+import type { DownloaderDto, DownloaderType, IndexerDto, IndexerKind, ProwlarrAddResultDto, ProwlarrConfigDto, StatusResponse } from '../../../shared/types';
 import { api, getErrorMessage } from '../api';
 import { DownloaderModal } from '../components/DownloaderModal';
 import { HealthLine } from '../components/HealthLine';
 import { IndexerModal } from '../components/IndexerModal';
+import { ProwlarrAddModal } from '../components/ProwlarrAddModal';
 import { Switch } from '../components/Switch';
 import { useToast, type ToastTone } from '../components/Toast';
 import {
@@ -70,6 +71,7 @@ export function ConnectionsPage({ tab, onTabChange, status, refreshStatus, onRef
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [testingKey, setTestingKey] = useState<string | null>(null);
   const [indexerModal, setIndexerModal] = useState<IndexerModalState | null>(null);
+  const [prowlarrAddOpen, setProwlarrAddOpen] = useState(false);
   const [downloaderModal, setDownloaderModal] = useState<DownloaderModalState | null>(null);
   const previousRefresh = useRef<string | null | undefined>(undefined);
 
@@ -121,6 +123,17 @@ export function ConnectionsPage({ tab, onTabChange, status, refreshStatus, onRef
     notify(created ? `${saved.name} added. Pulling its first releases now.` : `${saved.name} updated.`, 'success');
     refreshAfterConfigChange();
     if (saved.enabled) refreshFeedThenReload();
+  }
+
+  function handleProwlarrAddDone(result: ProwlarrAddResultDto) {
+    setProwlarrAddOpen(false);
+    notify(
+      result.indexer ? `Added “${result.name}” to Prowlarr and your wire. Pulling releases now.` : `Added “${result.name}” to Prowlarr.`,
+      'success',
+    );
+    void loadAll(true);
+    refreshAfterConfigChange();
+    if (result.indexer?.enabled) refreshFeedThenReload();
   }
 
   function handleDownloaderSaved(saved: DownloaderDto, created: boolean) {
@@ -285,10 +298,18 @@ export function ConnectionsPage({ tab, onTabChange, status, refreshStatus, onRef
               <h2>Indexers</h2>
               <p>Connect Torznab-compatible torrent indexers with API keys. Add Jackett here too, or bring indexers in through Prowlarr.</p>
             </div>
-            <button type="button" className="btn btn-primary" onClick={() => setIndexerModal({ indexer: null })}>
-              <Plus size={17} />
-              Add indexer
-            </button>
+            <div className="head-actions">
+              {prowlarr?.configured ? (
+                <button type="button" className="btn btn-secondary" onClick={() => setProwlarrAddOpen(true)}>
+                  <Waypoints size={17} />
+                  From Prowlarr
+                </button>
+              ) : null}
+              <button type="button" className="btn btn-primary" onClick={() => setIndexerModal({ indexer: null })}>
+                <Plus size={17} />
+                Add indexer
+              </button>
+            </div>
           </div>
 
           {indexers.length === 0 ? (
@@ -303,10 +324,17 @@ export function ConnectionsPage({ tab, onTabChange, status, refreshStatus, onRef
                   <Plus size={16} />
                   Add indexer
                 </button>
-                <button type="button" className="btn btn-secondary" onClick={() => onTabChange('prowlarr')}>
-                  <Waypoints size={16} />
-                  Use Prowlarr
-                </button>
+                {prowlarr?.configured ? (
+                  <button type="button" className="btn btn-secondary" onClick={() => setProwlarrAddOpen(true)}>
+                    <Waypoints size={16} />
+                    Browse Prowlarr catalog
+                  </button>
+                ) : (
+                  <button type="button" className="btn btn-secondary" onClick={() => onTabChange('prowlarr')}>
+                    <Waypoints size={16} />
+                    Use Prowlarr
+                  </button>
+                )}
               </div>
             </div>
           ) : (
@@ -538,6 +566,8 @@ export function ConnectionsPage({ tab, onTabChange, status, refreshStatus, onRef
           onSaved={handleIndexerSaved}
         />
       ) : null}
+
+      {prowlarrAddOpen ? <ProwlarrAddModal onClose={() => setProwlarrAddOpen(false)} onDone={(result) => handleProwlarrAddDone(result)} /> : null}
 
       {downloaderModal ? (
         <DownloaderModal

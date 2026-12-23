@@ -1515,6 +1515,13 @@ svg {
   margin-top: 2px;
 }
 
+.head-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+
 .list-summary {
   margin: 0;
   color: var(--muted);
