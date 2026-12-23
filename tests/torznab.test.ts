@@ -233,4 +233,31 @@ describe('Helpers', () => {
     expect(entries[0]!.template.definitionName).toBe('1337x');
     expect(new Set(entries.map((entry) => entry.id)).size).toBe(2);
   });
+
+  it('fills base URL dropdown options from the indexer URL list', () => {
+    const entries = buildCatalogEntries([
+      {
+        name: 'Cardigann',
+        implementation: 'Cardigann',
+        protocol: 'torrent',
+        presets: [
+          {
+            name: 'Multi Mirror',
+            definitionName: 'multimirror',
+            implementation: 'Cardigann',
+            protocol: 'torrent',
+            indexerUrls: ['https://a.example', 'https://b.example'],
+            fields: [
+              { name: 'baseUrl', type: 'select', value: '', selectOptionsProviderAction: 'baseUrl' },
+              { name: 'apiKey', type: 'textbox', value: '' },
+            ],
+          },
+        ],
+      },
+    ]);
+    const fields = entries[0]!.template.fields ?? [];
+    expect(fields[0]!.selectOptions?.map((option) => option.value)).toEqual(['https://a.example', 'https://b.example']);
+    expect(fields[0]!.value).toBe('https://a.example');
+    expect(fields[1]!.selectOptions).toBeFalsy();
+  });
 });

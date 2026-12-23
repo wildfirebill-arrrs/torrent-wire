@@ -110,6 +110,19 @@ function displayField(field: RawProwlarrField): boolean {
   return type !== 'info';
 }
 
+/**
+ * Some schema fields (notably the base URL) get their dropdown options from a
+ * provider action instead of the schema payload. Resolve the base URL ones
+ * from the indexer's own URL list so the form shows a dropdown of mirrors.
+ */
+function withProviderOptions(field: RawProwlarrField, indexerUrls: string[]): RawProwlarrField {
+  const provider = String(field.selectOptionsProviderAction ?? '');
+  const hasOptions = Array.isArray(field.selectOptions) && field.selectOptions.length > 0;
+  if (hasOptions || indexerUrls.length === 0 || !/base.?url/i.test(provider)) return field;
+  const current = field.value === undefined || field.value === null || field.value === '' ? indexerUrls[0] : field.value;
+  return { ...field, value: current, selectOptions: indexerUrls.map((url) => ({ value: url, name: url })) };
+}
+
 function parseCategoryList(value: unknown): number[] | null {
   const parts: string[] = [];
   const collect = (input: unknown): void => {
@@ -179,8 +192,8 @@ export function buildCatalogEntries(schema: RawProwlarrIndexer[]): CatalogEntry[
         counter += 1;
       }
       usedIds.add(id);
-      const fields = Array.isArray(candidate.fields) ? candidate.fields : [];
-      const template: RawProwlarrIndexer = { ...candidate, presets: [] };
+      const fields = (Array.isArray(candidate.fields) ? candidate.fields : []).map((field) => withProviderOptions(field, indexerUrls));
+      const template: RawProwlarrIndexer = { ...candidate, fields, presets: [] };
       const summary: ProwlarrCatalogSummaryDto = {
         id,
         name,
