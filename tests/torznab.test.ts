@@ -234,21 +234,21 @@ describe('Helpers', () => {
     expect(new Set(entries.map((entry) => entry.id)).size).toBe(2);
   });
 
-  it('fills base URL dropdown options from the indexer URL list', () => {
+  it('fills base URL dropdown options from the parent definition URL list', () => {
     const entries = buildCatalogEntries([
       {
         name: 'Cardigann',
         implementation: 'Cardigann',
         protocol: 'torrent',
+        indexerUrls: ['https://a.example', 'https://b.example'],
         presets: [
           {
             name: 'Multi Mirror',
             definitionName: 'multimirror',
             implementation: 'Cardigann',
             protocol: 'torrent',
-            indexerUrls: ['https://a.example', 'https://b.example'],
             fields: [
-              { name: 'baseUrl', type: 'select', value: '', selectOptionsProviderAction: 'baseUrl' },
+              { name: 'baseUrl', type: 'select', value: '', selectOptionsProviderAction: 'getUrls' },
               { name: 'apiKey', type: 'textbox', value: '' },
             ],
           },
@@ -256,6 +256,7 @@ describe('Helpers', () => {
       },
     ]);
     const fields = entries[0]!.template.fields ?? [];
+    expect(entries[0]!.summary.indexerUrls).toEqual(['https://a.example', 'https://b.example']);
     expect(fields[0]!.selectOptions?.map((option) => option.value)).toEqual(['https://a.example', 'https://b.example']);
     expect(fields[0]!.value).toBe('https://a.example');
     expect(fields[1]!.selectOptions).toBeFalsy();
