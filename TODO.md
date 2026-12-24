@@ -5,7 +5,6 @@ High-level backlog for Torrent Wire. See `docs/task.md` for the granular list an
 ## Now
 
 - Wait for user feedback on qui download client support and `start.bat`.
-- Commit the current uncommitted changes when the user asks.
 
 ## Later
 

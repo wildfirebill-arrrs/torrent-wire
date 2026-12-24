@@ -13,12 +13,12 @@
 - [x] `start.bat` Windows launcher: Node check, install, build, free port picker, browser open, server start, error pause.
 - [x] README updated for qui and `start.bat`.
 - [x] Tests updated and passing: typecheck, 29 tests, build.
+- [x] Project docs created, committed, and pushed.
 
 ## Open
 
 - [ ] User test of qui against a real qui server.
 - [ ] User test of `start.bat` browser-open line.
-- [ ] Commit changes when the user asks.
 
 ## Not requested (left as is)
 

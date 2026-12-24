@@ -6,7 +6,7 @@ Torrent Wire is a local torrent release desk, built from `G:\zed\usenet\usenet_w
 
 - One process serves the API and the built web UI on `127.0.0.1` (port `8787` by default).
 - `npm run typecheck`, `npm test` (29 tests, 4 files), and `npm run build` pass as of 2026-12-24.
-- All changes in the working tree are uncommitted. No commit, push, or deploy was done.
+- The qui support, `start.bat`, README updates, and project docs are committed and pushed to `origin/main` (commit `1634f21` for the docs). The working tree is clean.
 
 ## What works
 
@@ -48,3 +48,4 @@ Torrent Wire is a local torrent release desk, built from `G:\zed\usenet\usenet_w
 - Windows, Git Bash shell. `cmd` is not on PATH: use `/c/Windows/System32/cmd.exe` with `MSYS2_ARG_CONV_EXCL='*'`. PowerShell: `/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe`.
 - The agent environment may have `PORT=0` set; `server/index.ts` treats `PORT=0` or empty as 8787, and `start.bat` clears `PORT=0`.
 - `data/config.json` holds encrypted config (at last check: 16 Prowlarr indexers, no download clients, auto refresh off).
+- Local git config has `core.filemode false` so Windows mode bits (755 to 644) do not show as changes.
